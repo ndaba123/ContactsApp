@@ -1,0 +1,22 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ContactsApp.ViewModels"
+             x:Class="ContactsApp.Views.ContactsPage">
+    <VerticalStackLayout Padding="20">
+        <CollectionView ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedContact, Mode=TwoWay}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontSize="18" />
+                            <Label Text="{Binding Email}" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Text="Add More Contacts" Command="{Binding GoAddCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
